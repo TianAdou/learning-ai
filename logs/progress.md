@@ -12,4 +12,5 @@
 - 板块6 L3 作业：**过**（21:06 核验：题1 ✓；题2 已补空格过滤，输出无空格 ✓；题3 setdefault 通用版 ✓）
 - 板块7 业务变形：**过**（21:17 核验：3 个输出全对；最后一问核心答出 KeyError 与 get 默认值 0，补一句「+= 先读后写」即完整）
 - 抽考：D1 无到期卡，跳过
-- 收尾：笔记 [ ] 简历日志 [ ] 题库加卡 [ ] 时间记录 [ ]
+- 收尾：笔记 [x] 简历日志 [x] 题库加卡 [x] 时间记录 [x]
+- GitHub：注册 TianAdou（邮箱 tianshunyaoui@163.com，无强制 2FA）；仓库 `TianAdou/learning-ai` 已建并首次 push（main，commit 037b9bc）；用户已装 Git 2.56.1（winget）
