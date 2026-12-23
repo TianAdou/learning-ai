@@ -1,0 +1,12 @@
+{
+  "all": {
+    "app": 3,
+    "wechat": 3,
+    "phone": 1
+  },
+  "open": {
+    "app": 2,
+    "phone": 1,
+    "wechat": 1
+  }
+}

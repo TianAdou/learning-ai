@@ -1,0 +1,9 @@
+[
+  {"ticket_id": "T001", "channel": "app", "status": "open"},
+  {"ticket_id": "T002", "channel": "wechat", "status": "closed"},
+  {"ticket_id": "T003", "channel": "app", "status": "open"},
+  {"ticket_id": "T004", "channel": "phone", "status": "open"},
+  {"ticket_id": "T005", "channel": "wechat", "status": "open"},
+  {"ticket_id": "T006", "channel": "app", "status": "closed"},
+  {"ticket_id": "T007", "channel": "wechat"}
+]

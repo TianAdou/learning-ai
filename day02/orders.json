@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-23 09:00",
+  "orders": [
+    {"order_id": "A001", "status": "已支付", "amount": 120},
+    {"order_id": "A002", "status": "已取消", "amount": 300},
+    {"order_id": "A003", "status": "已支付", "amount": 80},
+    {"order_id": "A004", "status": "已支付", "amount": 150},
+    {"order_id": "A005", "status": "已取消", "amount": 45}
+  ]
+}
