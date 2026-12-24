@@ -91,4 +91,4 @@ except KeyError:
 try:
     json.load("{坏的")
 except json.JSONDecodeError:
-    print("JSON格式错误")
+    print("JSONg")

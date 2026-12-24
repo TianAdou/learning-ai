@@ -18,15 +18,25 @@
 | K008 | setdefault | `setdefault(k, [])` 存在/不存在返回什么？为何能接 .append()？ | 存在返回原值不覆盖；不存在插入默认值并返回；返回的是字典里那个列表的引用 | 12-22 收尾 | 12-23 | 待考 |
 | K009 | 报错类型 | c 为空时 `c.get("x") + 1` 和 `c["x"] + 1` 各报什么？ | 前者 TypeError（None+1）；后者 KeyError（键不存在） | 12-22 收尾 | 12-25 | ✓ 12-23 |
 | K010 | += 先读后写 | `count[s] += 1` 为什么第一次遇到 s 会报错？ | 等价 `count[s] = count[s] + 1`，先读不存在的键 → KeyError；给不存在的键赋值合法 | 12-22 收尾 | 12-23 | 待考 |
-| K011 | open 模式 | `"r"` `"w"` `"a"` 各是什么？ | r 读；w 写（清空重写）；a 追加 |
-| K012 | encoding | Windows 不写 encoding 读 UTF-8 中文文件会怎样？ | 默认 GBK 解码 → UnicodeDecodeError 或乱码；读写都写 encoding="utf-8" |
-| K013 | 三种读法 | `read()` / `readlines()` / `for line in f` 各得到什么？ | 整个字符串 / 列表（每行带 \n）/ 逐行遍历；strip() 去换行 |
-| K014 | with 作用 | 为什么用 `with open(...) as f`？ | 块结束自动关闭（含异常），防资源泄漏、防缓冲没落盘 |
-| K015 | JSON 四函数 | load / loads / dump / dump 各作用于什么？ | loads 字符串→对象；dumps 对象→字符串；load 文件→对象；dump 对象→文件；带 s 操作字符串 |
-| K016 | 两步读法 | 不用 `json.load(f)` 的两步写法？ | `text = f.read()` 然后 `data = json.loads(text)` |
-| K017 | dump 参数 | 中文写文件要加什么参数？ | `ensure_ascii=False`（否则 \uXXXX）；`indent=2` 美化 |
-| K018 | try/except 流程 | try 里出错后程序怎么走？ | 跳到匹配的 except → 执行 → 继续 try/except 之后的代码；try 里出错行之后的代码不执行 |
-| K019 | 异常类型 | FileNotFoundError / json.JSONDecodeError / KeyError 各自什么时候出现？ | 文件不存在 / 内容不是合法 JSON / 字典没这个键 |
-| K020 | 捕获不匹配 | `except FileNotFoundError` 却发生了 KeyError 会怎样？ | 未被捕获 → 程序照样终止 |
+| K011 | open 模式 | `"r"` `"w"` `"a"` 各是什么？ | r 读；w 写（清空重写）；a 追加 | 12-23 收尾 | 12-24 | 未抽 |
+| K012 | encoding | Windows 不写 encoding 读 UTF-8 中文文件会怎样？ | 默认 GBK 解码 → UnicodeDecodeError 或乱码；读写都写 encoding="utf-8" | 12-23 收尾 | 12-25 | ✗ 12-24（答成不存在的 EncodingError，应为 UnicodeDecodeError） |
+| K013 | 三种读法 | `read()` / `readlines()` / `for line in f` 各得到什么？ | 整个字符串 / 列表（每行带 \n）/ 逐行遍历；strip() 去换行 | 12-23 收尾 | 12-24 | 未抽 |
+| K014 | with 作用 | 为什么用 `with open(...) as f`？ | 块结束自动关闭（含异常），防资源泄漏、防缓冲没落盘 | 12-23 收尾 | 12-24 | 未抽 |
+| K015 | JSON 四函数 | load / loads / dump / dumps 各作用于什么？ | loads 字符串→对象；dumps 对象→字符串；load 文件→对象；dump 对象→文件；带 s 操作字符串 | 12-23 收尾 | 12-26 | ✓ 12-24 |
+| K016 | 两步读法 | 不用 `json.load(f)` 的两步写法？ | `text = f.read()` 然后 `data = json.loads(text)` | 12-23 收尾 | 12-24 | 未抽 |
+| K017 | dump 参数 | 中文写文件要加什么参数？ | `ensure_ascii=False`（否则 \uXXXX）；`indent=2` 美化 | 12-23 收尾 | 12-24 | 未抽 |
+| K018 | try/except 流程 | try 里出错后程序怎么走？ | 跳到匹配的 except → 执行 → 继续 try/except 之后的代码；**try 内出错行之后的代码不执行** | 12-23 收尾 | 12-25 | ✗ 12-24（后半句答错） |
+| K019 | 异常类型 | FileNotFoundError / json.JSONDecodeError / KeyError 各自什么时候出现？ | 文件不存在 / 内容不是合法 JSON / 字典没这个键 | 12-23 收尾 | 12-24 | 未抽 |
+| K020 | 捕获不匹配 | `except FileNotFoundError` 却发生了 KeyError 会怎样？ | 未被捕获 → 程序照样终止 | 12-23 收尾 | 12-24 | 未抽 |
+| K021 | 默认参数规则 | `def f(a=1, b)` 会怎样？为什么？ | 定义即 SyntaxError（3.12: parameter without a default follows parameter with a default）；位置实参从左到右绑定，必填在前可选在后 | 12-24 收尾 | 12-25 | 待考 |
+| K022 | 默认参数陷阱 | `def add(x, box=[])` 连续调两次输出什么？为什么？ | `[1]` 然后 `[1, 2]`；默认值只在 def 执行时创建一次，所有调用共用同一个列表 | 12-24 收尾 | 12-25 | 待考 |
+| K023 | 可变默认值安全写法 | 默认值是 list/dict 时怎么写？ | 默认写 `None`，函数内 `if box is None: box = []`（每次调用新建） | 12-24 收尾 | 12-25 | 待考 |
+| K024 | *args | `*args` 接收什么？装成什么类型？ | 任意多个位置参数，装成元组（没有 append） | 12-24 收尾 | 12-25 | 待考 |
+| K025 | **kwargs | `**kwargs` 接收什么？装成什么类型？ | 任意多个关键字参数，装成字典 | 12-24 收尾 | 12-25 | 待考 |
+| K026 | 参数顺序 | 普通参数、*args、**kwargs 的顺序？ | 普通 → *args → **kwargs；位置实参进 args，名字=值进 kwargs | 12-24 收尾 | 12-25 | 待考 |
+| K027 | 返回多值本质 | `return a, b` 返回的是什么？ | 一个元组；调用方 `x, y = f()` 解包 | 12-24 收尾 | 12-25 | 待考 |
+| K028 | 解包不匹配 | `x, y, z = f()`（f 返回 2 个值）报什么？ | `ValueError: not enough values to unpack (expected 3, got 2)` | 12-24 收尾 | 12-25 | 待考 |
+| K029 | UnboundLocalError | 函数内 `counter = counter + 1` 不写 global 为什么报错？ | 函数内有赋值 → Python 认定它是局部变量，执行时局部变量还没赋值 | 12-24 收尾 | 12-25 | 待考 |
+| K030 | global | 函数内怎么改全局变量？更推荐的替代写法？ | 函数内写 `global 变量名`；更推荐参数传入 + 返回值 | 12-24 收尾 | 12-25 | 待考 |
 
 > 注：D1 开课时无到期卡，跳过抽考；K001–K010 于 12-23 抽考 3 张（K001/K007/K009 全对，推到 12-25）；K011–K020 于 12-23 收尾入库，12-24 到期。

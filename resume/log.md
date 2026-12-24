@@ -8,3 +8,4 @@
 
 - 2026-12-22 | 完成 Python 字典/推导式/嵌套数据 7 个板块练习（L1 跟打、L2 改错 3 处、L3 三道题、客服工单业务变形），本地 git 提交并推送 GitHub 仓库 `TianAdou/learning-ai` | 熟悉 Python 字典与列表套字典数据处理，能独立完成分组统计/多条件过滤；掌握 Git 基础工作流（init / commit / push）
 - 2026-12-23 | 完成文件读写 + JSON + 异常处理 7 个板块：读 orders.json 统计并写回 result.json、safe_load 容错函数、tickets.json 渠道统计报告（含缺字段兜底） | 能读写 JSON 文件并做容错处理（FileNotFoundError / JSONDecodeError / KeyError），会用 with 上下文管理器与 try/except；能处理真实接口常见的数据缺失场景
+- 2026-12-24 | 完成 Python 函数进阶 8 个板块：默认参数与可变默认值陷阱、*args/**kwargs、返回多值解包、作用域与 global；业务变形用函数重构了工单统计（count_channels / group_ids / build_report） | 能写出带默认参数、变长参数和容错的函数，理解可变默认值陷阱与作用域规则；能用函数封装 JSON 数据统计逻辑

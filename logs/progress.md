@@ -27,3 +27,17 @@
 - 板块7 业务变形：**过**（17:59 两行计数输出对；report 读回对；with 回答到位）
 - 收尾：笔记 [x]（助手代写 notes/2026-12-23.md）简历日志 [x] 题库加卡 [x]（K011–K020，12-24 到期）时间记录 [x]
 - 时长规则（v9，12-23 晚定）：**不考核时长**，以板块判定过为准；日志只记日期 + 完成板块；快则压缩模块（先测后跳），慢则次日重讲
+
+## 2026-12-24（D3：函数进阶）
+- 开场抽考 K012/K015/K018：**1/3 过**（K015 ✓ → 推到 12-26；K012 ✗ 异常名答成不存在的 EncodingError，应为 UnicodeDecodeError → 重置 12-25；K018 ✗ 答「try 内出错行之后继续执行」，正确是「try 内出错行之后不执行，跳到 except 执行完再继续 try/except 之后」→ 重置 12-25）
+- 当天先导测试（5 题，不计分）：第1题 f(2)=3/f(2,3)=5 对，但 `def f(a=1, b)` 判断错（实为定义期 SyntaxError）；第2题默认参数陷阱 ✗（答成每次新列表，实为共用）；第3题 *args/**kwargs 不会；第4题返回多值未答到点；第5题 global 不知道 → **结论：今天全部知识点按正常节奏从零讲**
+- 板块1 默认参数 + 陷阱：**过**（15:28 重测 3/3：输出 [1]/[2]/[1,3] 对；原理解释对；box=None 安全写法对。首测预测错在把 add_right(2,box=[]) 结果当 [1,2]，已用 def 时 _BOX=[] 等价模型 + id() 对比重讲）
+- 板块2 位置/关键字参数 + *args/**kwargs：**过**（15:50 total 输出 6/10/0；build_profile 输出正确；g(1,2,x=3,y=4) 输出 (1, 2) {'x': 3, 'y': 4}；args.append 报 AttributeError: 'tuple' object has no attribute 'append'）
+- 板块3 返回多值（元组解包）：**过**（16:06 div_info 输出 3 2；count_pos_neg 自定数据 [3,-1,0,-4] 输出 1 2 正确；res 为 (3, 2) tuple；x,y,z 解包报 ValueError: not enough values to unpack (expected 3, got 2)）
+- 板块4 作用域 + global：**过**（16:28 NameError / UnboundLocalError 原文对；global 版输出 5；不用 global 版输出 5；第5问关键点对。补充：不用 global 版本改为参数进返回值出更干净）
+- 板块5 L1 跟打 day03/01_L1_mine.py：**过**（16:42 末尾输出与 01 一致：(1, 9) tuple / 调用前 0 调用后 2 / 我是外层 / [10, 20, 30] / [2, 3, 4]）
+- 板块6 L2 改错 day03/02_L2_fix.py：**过**（16:49 三处改对：box=None / f(a=1,b=10) / global counter；附加题 stats 输出 60 20.0；运行输出 [1] [2] 11 3。规则变更：L2 以后只改代码，不写错因说明）
+- 板块7 L3 作业 day03/03_L3_homework.py：**过**（17:53 运行输出全对：你好同学小明等3行 / 8 / ticket dict / 2 8 5.0 / 3；SyntaxError 原文实测为 3.12 新文案 parameter without a default follows parameter with a default 正确；sum_positive 用了生成器表达式，等价于列表推导式）
+- 板块8 业务变形 day03/04_business.py：待测
+- 板块8 业务变形 day03/04_business.py：**过**（18:41 六行输出全对：全部渠道计数 / open 计数 / group_ids open / group_ids 全部 / build_report 默认 / build_report 周报 with_ids；中间纠正：if 闸门与计数行分工、status 过滤写法、ticket_id 键名、build_report 参数名）
+- D3 收尾（18:41）：笔记 [x]（notes/2026-12-24.md，10 题模拟问答）简历日志 [x] 题库加卡 [x]（K021–K030，12-25 到期）时间记录 [x]（time-log 记 D3 日期 + 8 板块）
