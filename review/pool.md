@@ -19,13 +19,13 @@
 | K009 | 报错类型 | c 为空时 `c.get("x") + 1` 和 `c["x"] + 1` 各报什么？ | 前者 TypeError（None+1）；后者 KeyError（键不存在） | 12-22 收尾 | 12-25 | ✓ 12-23 |
 | K010 | += 先读后写 | `count[s] += 1` 为什么第一次遇到 s 会报错？ | 等价 `count[s] = count[s] + 1`，先读不存在的键 → KeyError；给不存在的键赋值合法 | 12-22 收尾 | 12-23 | 待考 |
 | K011 | open 模式 | `"r"` `"w"` `"a"` 各是什么？ | r 读；w 写（清空重写）；a 追加 | 12-23 收尾 | 12-24 | 未抽 |
-| K012 | encoding | Windows 不写 encoding 读 UTF-8 中文文件会怎样？ | 默认 GBK 解码 → UnicodeDecodeError 或乱码；读写都写 encoding="utf-8" | 12-23 收尾 | 12-25 | ✗ 12-24（答成不存在的 EncodingError，应为 UnicodeDecodeError） |
+| K012 | encoding | Windows 不写 encoding 读 UTF-8 中文文件会怎样？ | 默认 GBK 解码 → UnicodeDecodeError 或乱码；读写都写 encoding="utf-8" | 12-23 收尾 | 12-27 | ✓ 12-25（重考） |
 | K013 | 三种读法 | `read()` / `readlines()` / `for line in f` 各得到什么？ | 整个字符串 / 列表（每行带 \n）/ 逐行遍历；strip() 去换行 | 12-23 收尾 | 12-24 | 未抽 |
 | K014 | with 作用 | 为什么用 `with open(...) as f`？ | 块结束自动关闭（含异常），防资源泄漏、防缓冲没落盘 | 12-23 收尾 | 12-24 | 未抽 |
 | K015 | JSON 四函数 | load / loads / dump / dumps 各作用于什么？ | loads 字符串→对象；dumps 对象→字符串；load 文件→对象；dump 对象→文件；带 s 操作字符串 | 12-23 收尾 | 12-26 | ✓ 12-24 |
 | K016 | 两步读法 | 不用 `json.load(f)` 的两步写法？ | `text = f.read()` 然后 `data = json.loads(text)` | 12-23 收尾 | 12-24 | 未抽 |
 | K017 | dump 参数 | 中文写文件要加什么参数？ | `ensure_ascii=False`（否则 \uXXXX）；`indent=2` 美化 | 12-23 收尾 | 12-24 | 未抽 |
-| K018 | try/except 流程 | try 里出错后程序怎么走？ | 跳到匹配的 except → 执行 → 继续 try/except 之后的代码；**try 内出错行之后的代码不执行** | 12-23 收尾 | 12-25 | ✗ 12-24（后半句答错） |
+| K018 | try/except 流程 | try 里出错后程序怎么走？ | 跳到匹配的 except → 执行 → 继续 try/except 之后的代码；**try 内出错行之后的代码不执行** | 12-23 收尾 | 12-27 | ✓ 12-25（重考，核心对，漏「except 后继续执行后续代码」） |
 | K019 | 异常类型 | FileNotFoundError / json.JSONDecodeError / KeyError 各自什么时候出现？ | 文件不存在 / 内容不是合法 JSON / 字典没这个键 | 12-23 收尾 | 12-24 | 未抽 |
 | K020 | 捕获不匹配 | `except FileNotFoundError` 却发生了 KeyError 会怎样？ | 未被捕获 → 程序照样终止 | 12-23 收尾 | 12-24 | 未抽 |
 | K021 | 默认参数规则 | `def f(a=1, b)` 会怎样？为什么？ | 定义即 SyntaxError（3.12: parameter without a default follows parameter with a default）；位置实参从左到右绑定，必填在前可选在后 | 12-24 收尾 | 12-25 | 待考 |
@@ -36,7 +36,17 @@
 | K026 | 参数顺序 | 普通参数、*args、**kwargs 的顺序？ | 普通 → *args → **kwargs；位置实参进 args，名字=值进 kwargs | 12-24 收尾 | 12-25 | 待考 |
 | K027 | 返回多值本质 | `return a, b` 返回的是什么？ | 一个元组；调用方 `x, y = f()` 解包 | 12-24 收尾 | 12-25 | 待考 |
 | K028 | 解包不匹配 | `x, y, z = f()`（f 返回 2 个值）报什么？ | `ValueError: not enough values to unpack (expected 3, got 2)` | 12-24 收尾 | 12-25 | 待考 |
-| K029 | UnboundLocalError | 函数内 `counter = counter + 1` 不写 global 为什么报错？ | 函数内有赋值 → Python 认定它是局部变量，执行时局部变量还没赋值 | 12-24 收尾 | 12-25 | 待考 |
+| K029 | UnboundLocalError | 函数内 `counter = counter + 1` 不写 global 为什么报错？ | 函数内有赋值 → Python 认定它是局部变量，执行时局部变量还没赋值 | 12-24 收尾 | 12-26 | ✗ 12-25（原因对，报错名答成 NameError，应为 UnboundLocalError） |
 | K030 | global | 函数内怎么改全局变量？更推荐的替代写法？ | 函数内写 `global 变量名`；更推荐参数传入 + 返回值 | 12-24 收尾 | 12-25 | 待考 |
+| K031 | class 与实例化 | 定义类并创建一个实例的两行代码？ | `class Ticket: ...` + `t = Ticket()`；类是模板，实例是造出来的对象 | 12-26 收尾 | 12-27 | 待考 |
+| K032 | __init__ | 创建实例时 `__init__` 什么时候被调用？参数怎么传？ | 实例化时自动调用；`Ticket("T001")` 把 `"T001"` 传给 `__init__(self, ...)` | 12-26 收尾 | 12-27 | 待考 |
+| K033 | self | 实例方法的 `self` 是什么？为什么调用时不用手传？ | 指向调用它的那个实例；`t.f()` 自动等价 `Cls.f(t)`，手传 `t.f(t)` 报 TypeError | 12-26 收尾 | 12-27 | 待考 |
+| K034 | 属性查找 | `t.x` 实例属性和类属性都有时读哪个？ | 先实例自己的，没有才找类属性 | 12-26 收尾 | 12-27 | 待考 |
+| K035 | 可变类属性陷阱 | 类属性是 list，`t1.tags.append("x")` 后 `t2.tags` 是什么？为什么？ | 也是 `['x']`；共享同一个列表，append 是修改不是赋值 | 12-26 收尾 | 12-27 | 待考 |
+| K036 | 实例属性赋值 | `t.x = 5` 会改到类属性吗？ | 不会，在实例上新建/改自己的属性；改类属性要 `Cls.x = 5` | 12-26 收尾 | 12-27 | 待考 |
+| K037 | __str__ vs __repr__ | 各在什么场景被调用？ | `print(t)` / `str(t)` 调 `__str__`；交互式直接敲对象、容器里显示调 `__repr__` | 12-26 收尾 | 12-27 | 待考 |
+| K038 | 默认 print 对象 | 没定义 `__str__` 时 `print(t)` 输出什么？ | `<__main__.Ticket object at 0x...>`，无意义的地址 | 12-26 收尾 | 12-27 | 待考 |
+| K039 | 为什么用类 | 同样的工单统计，类版比函数版好在哪？ | 数据存 `self.tickets` 与操作绑定，不用每次传数据；多数据集各建实例互不干扰 | 12-26 收尾 | 12-27 | 待考 |
+| K040 | 常见 TypeError | `Ticket()` 但 `__init__(self, tickets)` 有必填参数，报什么？ | `TypeError: Ticket.__init__() missing 1 required positional argument: 'tickets'` | 12-26 收尾 | 12-27 | 待考 |
 
 > 注：D1 开课时无到期卡，跳过抽考；K001–K010 于 12-23 抽考 3 张（K001/K007/K009 全对，推到 12-25）；K011–K020 于 12-23 收尾入库，12-24 到期。

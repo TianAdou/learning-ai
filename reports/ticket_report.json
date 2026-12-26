@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-26",
+  "total": 6,
+  "open": 3,
+  "closed": 2,
+  "missing_status": 1,
+  "by_channel": {
+    "wechat": 3,
+    "app": 2,
+    "phone": 1
+  },
+  "open_by_channel": {
+    "app": 1,
+    "phone": 1,
+    "wechat": 1
+  },
+  "open_tickets": [
+    {
+      "ticket_id": "T003",
+      "channel": "app"
+    },
+    {
+      "ticket_id": "T004",
+      "channel": "phone"
+    },
+    {
+      "ticket_id": "T005",
+      "channel": "wechat"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 #   cd D:\PythonProject\Learning-AI
 #   .venv\Scripts\python.exe day02\04_business.py
 #
-# 业务场景：客服工单数据存在 day02/tickets.json 里（7 条，其中 T007 缺 status 字段）。
+# 业务场景：客服工单数据存在 day02/sample.json 里（7 条，其中 T007 缺 status 字段）。
 # 数据不是代码里写死的，而是从文件读出来的 —— 真实业务就是这样。
 
 import json

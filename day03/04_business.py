@@ -1,5 +1,5 @@
 # day03/04_business.py
-# 业务变形：客服工单统计（读 day02/tickets.json，7 条，T007 缺 status 字段）
+# 业务变形：客服工单统计（读 day02/sample.json，7 条，T007 缺 status 字段）
 # 运行（根目录）：.venv\Scripts\python.exe day03\04_business.py
 # 要求：写完 3 个任务 + 底部最后一问（自己的话写）
 

@@ -39,3 +39,24 @@
 - 真实原因：少了 `.items()`，"语文"刚好 2 个字被拆成 k="语"、v="文"，`v >= 90` 变成字符串和整数比大小
 - 修法：`{k: v for k, v in scores.items() if v >= 90}`
 - 下次怎么避免：同一个根因（缺 `.items()`）报错可能不同，一定先看报错原文再下结论
+
+## 2026-12-26 | day02/tickets.json 第 10 行
+- 报错原文：`json.JSONDecodeError`（被 `except json.JSONDecodeError` 捕获，脚本打印 `数据文件损坏: ...`）
+- 我的猜测：以为数据文件没问题，是脚本路径读不到
+- 真实原因：编辑时把 `W1_weekly.py` 底部「报告结构」注释块误贴进了 `tickets.json`（第 10–26 行）；JSON 不支持 `#` 注释，`json.load` 解析失败
+- 修法：删掉 `tickets.json` 第 10 行及之后的内容，只保留 7 条工单的 `[...]`
+- 下次怎么避免：改完数据文件先单独 `json.load` 验证；粘贴前看清目标文件
+
+## 2026-12-26 | tests/weekly/W1_weekly.py 第 87 行
+- 报错原文：不报错，但 `reports/ticket_report.json` 里 `by_channel` 只有一条 `"null": 7`
+- 我的猜测：以为 `.get()` 里放字段值也能取到
+- 真实原因：`t.get(t["channel"])` 先取出值 `"app"`，再拿 `"app"` 当 key 去工单里找字段 → 返回 `None`；所有工单落到 `None` 这个键，JSON 序列化后变成 `"null"`
+- 修法：`ch = t.get("channel")` 或 `ch = t["channel"]`
+- 下次怎么避免：`.get()` 括号里永远是字段名字符串，不要嵌套取值
+
+## 2026-12-26 | tests/weekly/W1_weekly.py 第 82-83 行
+- 报错原文：不报错，但 JSON 里 `"open": [4]`、`"closed": [2]`（列表不是数字）
+- 我的猜测：以为赋值行末逗号可有可无
+- 真实原因：`report["open"] = len(...),` 末尾逗号让右边变成单元素元组 `(4,)`
+- 修法：删掉赋值语句末尾的逗号
+- 下次怎么避免：赋值行尾出现逗号就是元组；写完打印一下值或类型
