@@ -1,0 +1,11 @@
+{
+  "total": 7,
+  "open": 4,
+  "closed": 2,
+  "unknown": 1,
+  "by_channel": {
+    "app": 3,
+    "wechat": 3,
+    "phone": 1
+  }
+}

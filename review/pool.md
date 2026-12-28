@@ -48,5 +48,15 @@
 | K038 | 默认 print 对象 | 没定义 `__str__` 时 `print(t)` 输出什么？ | `<__main__.Ticket object at 0x...>`，无意义的地址 | 12-26 收尾 | 12-27 | 待考 |
 | K039 | 为什么用类 | 同样的工单统计，类版比函数版好在哪？ | 数据存 `self.tickets` 与操作绑定，不用每次传数据；多数据集各建实例互不干扰 | 12-26 收尾 | 12-27 | 待考 |
 | K040 | 常见 TypeError | `Ticket()` 但 `__init__(self, tickets)` 有必填参数，报什么？ | `TypeError: Ticket.__init__() missing 1 required positional argument: 'tickets'` | 12-26 收尾 | 12-27 | 待考 |
+| K041 | 注解是否校验 | `x: int = "abc"` 能跑吗？为什么？ | 能跑；注解只是标签，Python 运行时不校验，只给 IDE/mypy 看 | 12-28 收尾 | 12-30 | 待考 |
+| K042 | 容器 / 可选注解 | `dict[str, list[int]]` 什么意思？"返回 None 或字符串列表"怎么注解？ | 键 str、值 list[int]；`list[str] | None` | 12-28 收尾 | 12-30 | 待考 |
+| K043 | typing 旧写法 | `List[int]` / `Optional[str]` / `Union[int, str]` 的新写法？ | `list[int]` / `str | None` / `int | str` | 12-28 收尾 | 12-30 | 待考 |
+| K044 | mypy | mypy 是什么？怎么跑？ | 静态类型检查器，不运行代码只按注解报错；`python -m mypy 文件.py`；常见 arg-type / assignment | 12-28 收尾 | 12-30 | 待考 |
+| K045 | dataclass 生成 | `@dataclass` 自动生成哪三个方法？哪个不生成？ | `__init__` / `__repr__` / `__eq__`；`__str__` 不生成 | 12-28 收尾 | 12-30 | 待考 |
+| K046 | dataclass 可变默认值 | dataclass 字段默认值是 list 怎么写？直接 `= []` 会怎样？ | `field(default_factory=list)`；`= []` 类定义时 ValueError: mutable default ... not allowed | 12-28 收尾 | 12-30 | 待考 |
+| K047 | dataclass 字段顺序 | 字段顺序规则？违反了报什么？ | 无默认值必须在前；`TypeError: non-default argument ... follows default argument` | 12-28 收尾 | 12-30 | 待考 |
+| K048 | 对象属性 vs dict 下标 | `t.status` 和 `t["status"]` 什么时候用哪个？用错报什么？ | 类/dataclass 实例用 `.`；dict 用 `[]`；对象用 `[]` 报 TypeError: 'Ticket' object is not subscriptable | 12-28 收尾 | 12-30 | 待考 |
+| K049 | asdict | `asdict(report)` 干什么用？不调用直接 json.dump 会怎样？ | 把 dataclass 转 dict 才能 dump；不转报 TypeError: Object of type Report is not JSON serializable | 12-28 收尾 | 12-30 | 待考 |
+| K050 | dataclass 常见报错 | 类里只有注解、忘写 `@dataclass` 和 `__init__`，`Ticket("T001","app")` 报什么？ | `TypeError: Ticket() takes no arguments` | 12-28 收尾 | 12-30 | 待考 |
 
 > 注：D1 开课时无到期卡，跳过抽考；K001–K010 于 12-23 抽考 3 张（K001/K007/K009 全对，推到 12-25）；K011–K020 于 12-23 收尾入库，12-24 到期。

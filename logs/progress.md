@@ -57,3 +57,17 @@
 - 周对账：D4 收尾顺延到 12-26；周测拖 1 天；下周 D5（12-28）起：报错名进错题本、写完一个方法跑一次、收尾当天做完
 - 模拟面试 / JD 复检：12-26 起改为**按需**（用户要求时再做），本次不做
 - 收尾（12-26）：笔记 [x]（notes/2026-12-25.md）简历日志 [x] 题库加卡 [x]（K031–K040，12-27 到期）时间记录 [x]
+
+## 2026-12-28（D5：类型注解 + dataclass）
+- 开场抽考 K029/K035/K023：**2/3 过**（K029 ✗ 报错名仍未答出，应为 UnboundLocalError → 重置 12-29；K035 ✓ 列表输出补成 ['x'] → 推 12-30；K023 ✓ 补 `if tags is None: tags = []` → 推 12-30）
+- 先导测试（5 题，不计分）：1 错（以为注解会检查）、2 错（以为传 str 会报错）、3 半对、4/5 不会 → **结论：D5 全部从零讲**
+- 板块1 类型注解是什么：**过**（`__annotations__`、`add("1","2")` 得 12、`x: int = "abc"` 能跑；自测 TypeError 归因对）
+- 板块2 容器类型注解：**过**（题 8 全对；题 6/7 注解写到赋值后一行、题 9 `Dict[str,int]`→`dict[str,int]`、`Optional[str]`→`str | None` 纠正后过；mypy no-redef 验证）
+- 板块3 注解用途 + mypy：**过**（mypy 3 条 arg-type/assignment 对上，no-redef 消失）
+- 板块4 `@dataclass` 基础：**过**（repr/eq/缺参 TypeError 全对；自测普通类 False vs dataclass True 补答）
+- 板块5 可变默认值 `field(default_factory=list)`：**过**（自测 a2.tags 为 [] 对；16 题报错原文 TypeError: non-default argument ... follows default argument）
+- 板块6 L1 跟打 `day05/01_L1_mine.py`：**过**（68 行手敲，输出与 01 一致）
+- 板块7 L2 改错 `day05/02_L2_fix.py`：**过**（补 @dataclass、field(default_factory=list)、`dict | None`；附加题 Order 通过）
+- 板块8 L3 作业 `day05/03_L3_homework.py`：**过**（3 题输出 + mypy Success；踩坑：`list[dict[str,int]]` 与混合数据不符、orders 缺注解致 arg-type、int|str + int 报 operator，用 int() 修）
+- 板块9 业务变形 `day05/04_business.py`：**过**（输出/JSON 5 字段/mypy Success/路径不存在返回 []；纠正：json.load 读两次、build_report 返回 dict 而非 Report、字段名 unknow、对象用 dict 下标、datetime 未导入）
+- 收尾：笔记 [x]（notes/2026-12-28.md，含对象属性 vs dict 下标专节）简历日志 [x] 题库加卡 [x]（K041–K050，12-30 到期）时间记录 [x]
