@@ -60,3 +60,24 @@
 - 真实原因：`report["open"] = len(...),` 末尾逗号让右边变成单元素元组 `(4,)`
 - 修法：删掉赋值语句末尾的逗号
 - 下次怎么避免：赋值行尾出现逗号就是元组；写完打印一下值或类型
+
+## 2026-12-29 | day06/04_business.py 第 96 行
+- 报错原文：`TypeError: 'builtin_function_or_method' object is not subscriptable`
+- 我的猜测：以为 `.get` 也能用方括号取值
+- 真实原因：把方法调用写成了下标 `target.get['status',"unknown"]`；`[]` 是下标，`()` 才是调用方法或函数
+- 修法：`target.get("status", "unknown")`
+- 下次怎么避免：先看后缀——`.get` 是方法，永远跟圆括号；方括号只出现在 `字典[键]`、`列表[下标]`
+
+## 2026-12-29 | day06/03_L3_homework.py 第 69-75 行
+- 报错原文：不报错，但 `hi()` 不打印 `hi`、`hi.count` 恒为 1
+- 我的猜测：以为 `wrapper.count = 0` 放函数体里也能初始化
+- 真实原因：`wrapper.count = 0` 写进了 wrapper 函数体，每次调用都清零；且只 `return wrapper.count` 没调用原函数 `func(*args, **kwargs)`
+- 修法：初始化挪到 `def wrapper` 外、`return wrapper` 前；函数体里 `wrapper.count += 1` 后 `return func(*args, **kwargs)`
+- 下次怎么避免：初始化（只做一次）写在代码外面，每次调用要做的写里面；装饰器 wrapper 永远要调原函数并返回结果
+
+## 2026-12-29 | day06/01_L1_mine.py 第 94 行
+- 报错原文：不报错，但结果为 `1999999000000`（应为 `19999900000`），耗时也慢约 10 倍
+- 我的猜测：跟打时数字凭印象敲
+- 真实原因：`slow_sum(2000000)` 多敲了一个 0
+- 修法：改回 `slow_sum(200000)`
+- 下次怎么避免：跟打时数字和输出要逐位比对，结果差 10 倍/100 倍先查参数而不是怀疑逻辑

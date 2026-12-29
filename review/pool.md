@@ -58,5 +58,15 @@
 | K048 | 对象属性 vs dict 下标 | `t.status` 和 `t["status"]` 什么时候用哪个？用错报什么？ | 类/dataclass 实例用 `.`；dict 用 `[]`；对象用 `[]` 报 TypeError: 'Ticket' object is not subscriptable | 12-28 收尾 | 12-30 | 待考 |
 | K049 | asdict | `asdict(report)` 干什么用？不调用直接 json.dump 会怎样？ | 把 dataclass 转 dict 才能 dump；不转报 TypeError: Object of type Report is not JSON serializable | 12-28 收尾 | 12-30 | 待考 |
 | K050 | dataclass 常见报错 | 类里只有注解、忘写 `@dataclass` 和 `__init__`，`Ticket("T001","app")` 报什么？ | `TypeError: Ticket() takes no arguments` | 12-28 收尾 | 12-30 | 待考 |
+| K051 | 闭包 | 闭包是什么？内层函数改外层变量要写什么？不写报什么？ | 内层函数 + 记住的外层变量；改外层变量写 `nonlocal x`；不写 `UnboundLocalError` | 12-29 收尾 | 12-31 | 待考 |
+| K052 | 装饰器本质 | `@deco` 等价于哪行？`f = deco(f)` 时 wrapper 的函数体执行了吗？ | `f = deco(f)`；没有，装饰时只创建 wrapper 对象，函数体等 `f()` 时才跑 | 12-29 收尾 | 12-31 | 待考 |
+| K053 | 装饰器缺 return | 装饰器里少写 `return wrapper`，什么时候报什么？ | 装饰时不报，调用时 `TypeError: 'NoneType' object is not callable` | 12-29 收尾 | 12-31 | 待考 |
+| K054 | wrapper 参数 | 为什么 wrapper 固定写 `(*args, **kwargs)`？不写装饰带参函数报什么？ | 收任意位置/关键字参数并原样转发；不写报 `TypeError: wrapper() takes 0 positional arguments but 1 was given` | 12-29 收尾 | 12-31 | 待考 |
+| K055 | functools.wraps | `wraps` 干什么？不写 `f.__name__` / `f.__doc__` 是什么？ | 复制元信息并挂 `__wrapped__`；不写 `__name__` 为 `wrapper`、`__doc__` 为 None | 12-29 收尾 | 12-31 | 待考 |
+| K056 | 带参装饰器 | `@repeat(3)` 三层分别收什么返什么？等价于哪行？ | `repeat(times)` 收数字返 decorator；`decorator(func)` 收函数返 wrapper；`wrapper(*a,**kw)` 收调用参数；等价 `hi = repeat(3)(hi)` | 12-29 收尾 | 12-31 | 待考 |
+| K057 | 装饰器叠加顺序 | `@a @b` 叠在 `def f` 上谁最外？等价写法？ | b 先套、a 最外；等价 `f = a(b(f))` | 12-29 收尾 | 12-31 | 待考 |
+| K058 | 异常路径 timer | 计时装饰器 `print` 在 `func()` 后，被装饰函数抛异常时打印吗？ | 不打印，异常中断；要打印用 `try/finally` | 12-29 收尾 | 12-31 | 待考 |
+| K059 | wrapper.count | 计数器为什么写 `wrapper.count += 1` 且不用 `nonlocal`？初始值放哪？ | 改属性不是重绑名字；`wrapper.count = 0` 放在 `def wrapper` 外、`return wrapper` 前只做一次 | 12-29 收尾 | 12-31 | 待考 |
+| K060 | 括号混用 | `target.get['status']` 报什么？为什么？ | `TypeError: 'builtin_function_or_method' object is not subscriptable`；方法调用用 `()`，`[]` 是下标 | 12-29 收尾 | 12-31 | 待考 |
 
 > 注：D1 开课时无到期卡，跳过抽考；K001–K010 于 12-23 抽考 3 张（K001/K007/K009 全对，推到 12-25）；K011–K020 于 12-23 收尾入库，12-24 到期。

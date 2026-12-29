@@ -71,3 +71,17 @@
 - 板块8 L3 作业 `day05/03_L3_homework.py`：**过**（3 题输出 + mypy Success；踩坑：`list[dict[str,int]]` 与混合数据不符、orders 缺注解致 arg-type、int|str + int 报 operator，用 int() 修）
 - 板块9 业务变形 `day05/04_business.py`：**过**（输出/JSON 5 字段/mypy Success/路径不存在返回 []；纠正：json.load 读两次、build_report 返回 dict 而非 Report、字段名 unknow、对象用 dict 下标、datetime 未导入）
 - 收尾：笔记 [x]（notes/2026-12-28.md，含对象属性 vs dict 下标专节）简历日志 [x] 题库加卡 [x]（K041–K050，12-30 到期）时间记录 [x]
+
+## 2026-12-29（D6：装饰器）
+- 回顾 D5（新方式试行）：7 点主动回忆 3 全对 / 4 半对（optional 写法、mypy 细节、__eq__ 拼成 __eql__）/ 3 未过（Optional 写法、field(default_factory=list)）；「挑错题说坑」一步漏做；结论：方式可行，明天坑必须自己说
+- 先导测试 5 题（不计分）：1 ✓、2/4/5 不会 → D6 从零讲
+- 板块1 函数是一等公民 + 闭包：**过**（apply/make_multiplier/make_counter 输出全对 + 自测 11 101）
+- 板块2 最简单的装饰器：**过**（@log_call 与 bye = log_call(bye) 跑通；追问 say_hi = log_call(say_hi) 为何无输出 → 讲清 def 只创建函数对象、函数体调用时才执行）
+- 板块3 wrapper 透传参数：**过**（位置 + 关键字参数双路径输出 5；补 [返回] 打印）
+- 板块4 functools.wraps：**过**（不加 __name__ 为 wrapper、__doc__ 为 None；加后 add / 两数相加）
+- 板块5 带参数的装饰器三层：**过**（@repeat(3) 3 次 hi + add 透传；自测纠正 hi 指向 wrapper 不是 decorator）
+- 板块6 L1 跟打 `day06/01_L1_mine.py`：**过**（6 段结构全对；改 4 处：`[调用]` 空格、`args=`、`[结果]`、slow_sum(200000) 多敲一个 0 致结果差 100 倍）
+- 板块7 L2 改错 `day06/02_L2_fix.py`：**过**（补 return wrapper、wrapper(*args/**kwargs) + 转发、repeat 最外层 return decorator；附加题 show_name 用通用写法）
+- 板块8 L3 作业 `day06/03_L3_homework.py`：**过**（timer 补 wraps 与 200000；retry 改为保存 last_error 并 re-raise，两段验证通过；count_calls 初始值挪出函数体、补调用 func）
+- 板块9 业务变形 `day06/04_business.py`：**过**（三层装饰器叠加；纠正：计数挪到查工单后、target.get 用圆括号、status 用 .get 兜底、except ValueError、英文冒号）
+- 收尾：笔记 [x]（notes/2026-12-29.md）简历日志 [x] 题库加卡 [x]（K051–K060，12-31 到期）时间记录 [x]
