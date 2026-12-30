@@ -68,5 +68,15 @@
 | K058 | 异常路径 timer | 计时装饰器 `print` 在 `func()` 后，被装饰函数抛异常时打印吗？ | 不打印，异常中断；要打印用 `try/finally` | 12-29 收尾 | 12-31 | 待考 |
 | K059 | wrapper.count | 计数器为什么写 `wrapper.count += 1` 且不用 `nonlocal`？初始值放哪？ | 改属性不是重绑名字；`wrapper.count = 0` 放在 `def wrapper` 外、`return wrapper` 前只做一次 | 12-29 收尾 | 12-31 | 待考 |
 | K060 | 括号混用 | `target.get['status']` 报什么？为什么？ | `TypeError: 'builtin_function_or_method' object is not subscriptable`；方法调用用 `()`，`[]` 是下标 | 12-29 收尾 | 12-31 | 待考 |
+| K061 | 协程对象 | `async def foo(): return 1` 后写 `coro = foo()`，函数体执行了吗？`coro` 是什么？ | 没执行；返回 coroutine 对象，必须 `await` 或 `asyncio.run` 驱动；不驱动会出 never awaited 警告 | 12-30 收尾 | 01-01 | 待考 |
+| K062 | asyncio.run 位置 | `asyncio.run` 能写在 `async def main()` 里吗？为什么？ | 不能，协程内已有事件循环，再 run 报 `RuntimeError: asyncio.run() cannot be called from a running event loop`；协程内只能 `await` | 12-30 收尾 | 01-01 | 待考 |
+| K063 | await 与 sleep | `await` 干了什么？`asyncio.sleep` 和 `time.sleep` 区别？ | 交出控制权挂起当前协程让循环跑别的、到点恢复；`asyncio.sleep` 让出循环非阻塞，`time.sleep` 阻塞整个事件循环 | 12-30 收尾 | 01-01 | 待考 |
+| K064 | gather 顺序与异常 | `gather` 结果顺序按什么排？某任务抛异常默认怎样？ | 按传入顺序返回列表；默认 `return_exceptions=False` 第一个异常直接向上抛，其余不取消但结果拿不到 | 12-30 收尾 | 01-01 | 待考 |
+| K065 | return_exceptions 统计 | `return_exceptions=True` 时异常长什么样？怎么统计成功几个？ | 异常对象作为值放在列表对应位置；`sum(1 for r in results if not isinstance(r, Exception))` | 12-30 收尾 | 01-01 | 待考 |
+| K066 | create_task | `asyncio.create_task(coro)` 和直接 `await coro` 区别？任务何时开始跑？ | `await` 串行等它跑完；`create_task` 立即排进循环并发调度、返回 Task 可 `await t` 取结果 | 12-30 收尾 | 01-01 | 待考 |
+| K067 | wait_for 超时 | `asyncio.wait_for(coro, timeout=0.5)` 超时干什么？抛什么？想返回“超时”怎么办？ | 取消内部协程并抛 `asyncio.TimeoutError`；`try/except asyncio.TimeoutError` 返回兜底值 | 12-30 收尾 | 01-01 | 待考 |
+| K068 | to_thread | 同步阻塞函数要在协程里跑怎么写？为什么不能直接调？ | `await asyncio.to_thread(fn, *args)`（传函数本身和参数）；直接调会阻塞事件循环，写成 `fn(...)` 还会先执行/传错对象 | 12-30 收尾 | 01-01 | 待考 |
+| K069 | 星号解包 | `gather(*(safe_check(t) for t in tickets))` 里的 `*` 做什么？`gather` 收几个参数？ | `*` 把生成器/列表摊成多个位置参数；`gather` 收 `*aws` 多个位置参数，结果按顺序返回 | 12-30 收尾 | 01-01 | 待考 |
+| K070 | 循环变量赋值 | `for item in result: if ...: item = {...}` 为什么改不到列表？正确写法？ | 给循环变量重新赋值只是改局部指向；用 `for i, item in enumerate(result): result[i] = {...}` 按索引改 | 12-30 收尾 | 01-01 | 待考 |
 
 > 注：D1 开课时无到期卡，跳过抽考；K001–K010 于 12-23 抽考 3 张（K001/K007/K009 全对，推到 12-25）；K011–K020 于 12-23 收尾入库，12-24 到期。

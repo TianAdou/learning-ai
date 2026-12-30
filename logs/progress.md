@@ -85,3 +85,17 @@
 - 板块8 L3 作业 `day06/03_L3_homework.py`：**过**（timer 补 wraps 与 200000；retry 改为保存 last_error 并 re-raise，两段验证通过；count_calls 初始值挪出函数体、补调用 func）
 - 板块9 业务变形 `day06/04_business.py`：**过**（三层装饰器叠加；纠正：计数挪到查工单后、target.get 用圆括号、status 用 .get 兜底、except ValueError、英文冒号）
 - 收尾：笔记 [x]（notes/2026-12-29.md）简历日志 [x] 题库加卡 [x]（K051–K060，12-31 到期）时间记录 [x]
+
+## 2026-12-30（D7：异步 asyncio）
+- 开场回顾 6 题（旧版口头回忆，D6 装饰器闭卷）：3 半对 / 3 错（名字指向原函数、缺闭包定义、报错写成 NameError、wraps 方向反、@repeat(3) 等价写法、wrapper.count 作用域）；当天按用户要求改规则：**LangChain 前每日回顾改为选择/判断题 6 道（4 单选 + 2 判断），覆盖此前全部知识，不做「说坑」、不抽题库**，12-31 起执行
+- 先导测试 5 题（不计分）：1 ✓（10s、排队顺序执行）、2/3/4 不会、5 方向对 → D7 从零讲
+- 板块1 协程基础：**过**（输出 hello / 0.205s / 5 / `<class 'coroutine'>` + never awaited 警告；自测“不知道”→ 补讲 print(coro) 与三种驱动方式）
+- 板块2 gather / create_task：**过**（练习文件含 await 跑通；自测口头漏 await 判错并讲清 `<coroutine object gather>`；追问 `print(foo())` 为何不执行）
+- 板块3 异常与超时：**过**（try/except → return_exceptions 列表 → wait_for TimeoutError 全对；问 `raise` 语义已讲）
+- 板块4 阻塞陷阱：**过**（`time.sleep` 0.6s vs `asyncio.sleep` 0.3s 实测；自测改法 `to_thread(sync_job())` 传成协程对象已纠；用户反馈“问题描述不清楚”）
+- 板块5 综合并发统计：**过**（gather 4 工单 + 坏工单，成功 4 失败 1；格式两处：`处理 T001` 空格、`成功: X | 失败: Y`；用户反馈自测表述不完整）
+- 板块6 L1 跟打 `day07/01_L1_mine.py`：**过**（首版漏 `main_mixed` 整段 + 5 处差异，补后输出逐行一致）
+- 板块7 L2 改错 `day07/02_L2_fix.py`：**过**（三处改对输出 `结果: 42` / `['A 完成', 'B 完成']` / `问候完成`；附加题 async 装饰器补 `wraps`）
+- 板块8 L3 作业 `day07/03_L3_homework.py`：**过**（初版把结果拼进列表输出，改为 `f"[串行] {results} ..."` 列表打印、统计单独一行；三题输出全对）
+- 板块9 业务变形 `day07/04_business.py`：**过**（修 5 处：`main` 里 `await asyncio.run(...)` → `await run_all(...)`；`open` 移进 try；接住 `wait_for` 返回值；循环变量赋值 → `enumerate` 索引改；`"007"` → `SLOW_ID`；输出 6 ok + T007 timeout 0.53s；`reports/d7_report.json` ok=6 timeout=1）
+- 收尾：笔记 [x]（notes/2026-12-30.md）简历日志 [x] 题库加卡 [x]（K061–K070，01-01 到期）时间记录 [x]

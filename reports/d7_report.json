@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-30",
+  "total": 7,
+  "ok": 6,
+  "timeout": 1,
+  "elapsed": 0.53,
+  "results": [
+    {
+      "ticket_id": "T001",
+      "channel": "app",
+      "status": "open",
+      "ok": true
+    },
+    {
+      "ticket_id": "T002",
+      "channel": "wechat",
+      "status": "closed",
+      "ok": true
+    },
+    {
+      "ticket_id": "T003",
+      "channel": "app",
+      "status": "open",
+      "ok": true
+    },
+    {
+      "ticket_id": "T004",
+      "channel": "phone",
+      "status": "open",
+      "ok": true
+    },
+    {
+      "ticket_id": "T005",
+      "channel": "wechat",
+      "status": "open",
+      "ok": true
+    },
+    {
+      "ticket_id": "T006",
+      "channel": "app",
+      "status": "closed",
+      "ok": true
+    },
+    {
+      "ticket_id": "T007",
+      "ok": false,
+      "error": "超时"
+    }
+  ]
+}

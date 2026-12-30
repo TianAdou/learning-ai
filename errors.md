@@ -81,3 +81,45 @@
 - 真实原因：`slow_sum(2000000)` 多敲了一个 0
 - 修法：改回 `slow_sum(200000)`
 - 下次怎么避免：跟打时数字和输出要逐位比对，结果差 10 倍/100 倍先查参数而不是怀疑逻辑
+
+## 2026-12-30 | day07/04_business.py 第 118 行
+- 报错原文：`RuntimeError: asyncio.run() cannot be called from a running event loop`
+- 我的猜测：以为 `main` 里也要再用 `asyncio.run` 才能跑 `run_all`
+- 真实原因：`main` 是 `async def`，已经被文件最外层的 `asyncio.run(main())` 放进事件循环；在协程里再调 `asyncio.run` 就是套娃，事件循环不允许
+- 修法：`result = await run_all(tickets)`；`asyncio.run` 只保留 `__main__` 那一处
+- 下次怎么避免：协程内部启动另一个协程只能 `await` 或 `create_task`；写完看全文件 `asyncio.run` 是不是只出现一次
+
+## 2026-12-30 | day07/04_business.py 第 73-82 行
+- 报错原文：未报错，但 `DATA` 指向不存在的文件时会直接崩（`FileNotFoundError` 没被接住）
+- 我的猜测：以为 `try` 写在 `with open` 里面就能抓到文件不存在的异常
+- 真实原因：`open(path)` 在进入 `with` 之前就执行了，异常发生在 `try` 之外；`try` 必须包住 `open` 那一句
+- 修法：`try:` 放最外层，`with open(...) as f:` 整段放进 `try`
+- 下次怎么避免：`try` 要包住“会抛异常的那一句”，不是它里面/后面的语句；写完用不存在路径测一次
+
+## 2026-12-30 | day07/04_business.py 第 105-107 行
+- 报错原文：未报错，但 `run_all` 里把异常项替换成新 dict 没生效
+- 我的猜测：以为 `for item in result:` 里 `item = {...}` 能改列表里的元素
+- 真实原因：`item` 只是循环变量（指向某元素的局部名字），重新赋值只是让它改指向新 dict，列表里那一格没动
+- 修法：`for i, item in enumerate(result):` 后写 `result[i] = {...}`
+- 下次怎么避免：循环里要改容器元素 → 用下标改，别给循环变量赋值
+
+## 2026-12-30 | day07/04_business.py 第 86 行
+- 报错原文：未报错，但 T007 不超时，汇总变成 `成功 7 | 超时 0`
+- 我的猜测：凭印象写了 `"007"`，没对照数据
+- 真实原因：`tickets.json` 里工单号是 `"T007"`，`ticket.get("ticket_id") == "007"` 永远为 False
+- 修法：用顶部常量 `SLOW_ID`（`"T007"`）对比；0.6/0.2/0.5 也统一用常量
+- 下次怎么避免：字符串常量别手写，用文件顶部定义好的；阈值/ID 对齐先打印数据对一眼
+
+## 2026-12-30 | 板块 2 自测（gather 未 await）
+- 报错原文：`RuntimeWarning: coroutine 'gather' was never awaited`；`print(results)` 打印 `<coroutine object gather at 0x...>`，耗时 0.00s
+- 我的猜测：以为 `asyncio.gather(...)` 直接就能拿到结果列表
+- 真实原因：`gather(...)` 返回的也是协程对象，前面没 `await` 就没人驱动它执行，两个 `fetch` 一行都没跑
+- 修法：`results = await asyncio.gather(...)`；顶层 `asyncio.run(main())`
+- 下次怎么避免：任何 async def 调用/gather/create_task 的返回值，先看前面有没有 `await`；打印出 `<coroutine object ...>` 就是没驱动
+
+## 2026-12-30 | 板块 4 自测（to_thread 传参）
+- 报错原文：不报错，但 `asyncio.to_thread(sync_job())` 把协程对象传进了线程，耗时不对
+- 我的猜测：以为 to_thread 里要把函数调用了传进去
+- 真实原因：`sync_job()` 返回的是协程对象，不是函数；`to_thread` 第一个参数要传**函数本身**，参数跟在后面
+- 修法：`await asyncio.to_thread(time.sleep, 0.3)`；async 函数不需要线程，直接 `await asyncio.sleep(0.3)`
+- 下次怎么避免：`to_thread(函数, 参数1, 参数2)` 不带第一对括号；只有同步阻塞函数（time.sleep、requests）才放进 to_thread
